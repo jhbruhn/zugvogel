@@ -42,7 +42,7 @@ FROM alpine:3.20 AS pbfetch
 # Keep in lockstep across both apps. The JSVM's behaviour is version-specific in
 # ways that have cost real time (JSONRaw byte arrays, the view-query parser), so
 # "whatever each app happened to pin" is not a position worth holding.
-ARG PB_VERSION=0.42.1
+ARG PB_VERSION=0.43.3
 ARG TARGETARCH
 RUN apk add --no-cache unzip wget ca-certificates
 WORKDIR /pb
@@ -56,9 +56,9 @@ WORKDIR /pb
 # on github.com/pocketbase/pocketbase/releases.
 RUN set -eux; \
     case "${TARGETARCH}" in \
-        amd64) PB_ARCH=amd64; PB_SHA256=4c3334a2b43b785c1186dc9a761160a1e1f8ddad4e80660adc8febbd55a41d25 ;; \
-        arm64) PB_ARCH=arm64; PB_SHA256=09528502a571af64ba3892bf21c4869aebf724368fb6b9d51e82844b9779b7cd ;; \
-        arm)   PB_ARCH=armv7; PB_SHA256=02df39124d5511ba5c31042334f2c5d1ed672a247e344a6919622ddd5179021d ;; \
+        amd64) PB_ARCH=amd64; PB_SHA256=9e34bd66faa6fbb972d17964f980a47947c1f1e8175edaecc9ad02845f07f607 ;; \
+        arm64) PB_ARCH=arm64; PB_SHA256=003b7f6a7046bd6643df71cb9f467e452b64c0a57294ba84f71966e409a7e366 ;; \
+        arm)   PB_ARCH=armv7; PB_SHA256=1db11c31258a5ad67c5dbaf479b918a51383951a4f96a979288165573154aac6 ;; \
         *)     echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
     wget -q "https://ganigeorgiev.com/meta/pocketbase/pocketbase/download/v${PB_VERSION}/pocketbase_${PB_VERSION}_linux_${PB_ARCH}.zip" -O /tmp/pb.zip; \
@@ -69,7 +69,7 @@ RUN set -eux; \
 
 # ── The base runtime ──────────────────────────────────────────────────────────
 FROM alpine:3.20
-ARG PB_VERSION=0.42.1
+ARG PB_VERSION=0.43.3
 # Readable from a running container and from `docker inspect`, so "which
 # PocketBase is this?" has an answer that does not require reading a Dockerfile.
 ENV ZUGVOGEL_PB_VERSION=${PB_VERSION}
