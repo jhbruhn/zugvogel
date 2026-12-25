@@ -10,7 +10,10 @@ class _Offline implements Exception {
 void main() {
   group('waitUnwrapped', () {
     test('returns both results in order', () async {
-      final r = await (Future.value(1), Future.value('a')).waitUnwrapped;
+      final r = await (
+        Future.syncValue(1),
+        Future.syncValue('a'),
+      ).waitUnwrapped;
       expect(r, (1, 'a'));
     });
 
@@ -24,7 +27,7 @@ void main() {
         await expectLater(
           (
             Future<int>.error(const _Offline()),
-            Future.value('a'),
+            Future.syncValue('a'),
           ).waitUnwrapped,
           throwsA(isA<_Offline>()),
         );
@@ -33,7 +36,7 @@ void main() {
 
     test('for comparison: dart:async .wait really does wrap it', () async {
       await expectLater(
-        (Future<int>.error(const _Offline()), Future.value('a')).wait,
+        (Future<int>.error(const _Offline()), Future.syncValue('a')).wait,
         throwsA(isA<ParallelWaitError<dynamic, dynamic>>()),
       );
     });
@@ -57,37 +60,41 @@ void main() {
 
     test('works for three, four, five and seven futures', () async {
       expect(
-        await (Future.value(1), Future.value(2), Future.value(3)).waitUnwrapped,
+        await (
+          Future.syncValue(1),
+          Future.syncValue(2),
+          Future.syncValue(3),
+        ).waitUnwrapped,
         (1, 2, 3),
       );
       expect(
         await (
-          Future.value(1),
-          Future.value(2),
-          Future.value(3),
-          Future.value(4),
+          Future.syncValue(1),
+          Future.syncValue(2),
+          Future.syncValue(3),
+          Future.syncValue(4),
         ).waitUnwrapped,
         (1, 2, 3, 4),
       );
       expect(
         await (
-          Future.value(1),
-          Future.value(2),
-          Future.value(3),
-          Future.value(4),
-          Future.value(5),
+          Future.syncValue(1),
+          Future.syncValue(2),
+          Future.syncValue(3),
+          Future.syncValue(4),
+          Future.syncValue(5),
         ).waitUnwrapped,
         (1, 2, 3, 4, 5),
       );
       expect(
         await (
-          Future.value(1),
-          Future.value(2),
-          Future.value(3),
-          Future.value(4),
-          Future.value(5),
-          Future.value(6),
-          Future.value(7),
+          Future.syncValue(1),
+          Future.syncValue(2),
+          Future.syncValue(3),
+          Future.syncValue(4),
+          Future.syncValue(5),
+          Future.syncValue(6),
+          Future.syncValue(7),
         ).waitUnwrapped,
         (1, 2, 3, 4, 5, 6, 7),
       );
