@@ -155,7 +155,7 @@ flutter analyze                                   # whole workspace from the roo
 (cd packages/zugvogel_ui && flutter test)
 ```
 
-Flutter 3.50.0 / Dart 3.14, in lockstep with both consuming apps. The pubspecs
+Flutter 3.50.4 / Dart 3.14, in lockstep with both consuming apps. The pubspecs
 require `^3.50.0`: Material comes from `package:material_ui` now, not from
 `package:flutter/material.dart`, and its types are a separate copy — so the
 apps and this repo have to be on the same side of that move. The section below

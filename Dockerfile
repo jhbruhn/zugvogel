@@ -38,7 +38,7 @@
 # image already put there.
 
 # ── PocketBase fetch ──────────────────────────────────────────────────────────
-FROM alpine:3.20 AS pbfetch
+FROM alpine:3.25 AS pbfetch
 # Keep in lockstep across both apps. The JSVM's behaviour is version-specific in
 # ways that have cost real time (JSONRaw byte arrays, the view-query parser), so
 # "whatever each app happened to pin" is not a position worth holding.
@@ -68,7 +68,7 @@ RUN set -eux; \
     chmod +x /pb/pocketbase
 
 # ── The base runtime ──────────────────────────────────────────────────────────
-FROM alpine:3.20
+FROM alpine:3.25
 ARG PB_VERSION=0.43.3
 # Readable from a running container and from `docker inspect`, so "which
 # PocketBase is this?" has an answer that does not require reading a Dockerfile.
